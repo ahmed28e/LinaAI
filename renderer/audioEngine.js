@@ -11,7 +11,9 @@ export class AudioEngine {
     this.micStream = null;
     this.micSource = null;
     this.micProcessor = null;
+    this.micSilentGain = null;
     this.micAnalyser = null;
+    this._workletLoaded = false;
     this.micMuted = false;
     this.micActive = false;
 
@@ -221,53 +223,58 @@ export class AudioEngine {
       this._micFreqData = new Uint8Array(this.micAnalyser.frequencyBinCount);
       this.micSource.connect(this.micAnalyser);
 
-      const workletCode = `
-        class Pcm16kProcessor extends AudioWorkletProcessor {
-          constructor() {
-            super();
-            this.buffer = [];
-            this.inputSampleRate = sampleRate;
-            this.targetSampleRate = 16000;
-          }
-          process(inputs) {
-            const input = inputs[0];
-            if (!input || !input[0]) return true;
-            const channel = input[0];
-            const ratio = this.inputSampleRate / this.targetSampleRate;
-            for (let i = 0; i < channel.length; i += ratio) {
-              const idx = Math.floor(i);
-              const sample = Math.max(-1, Math.min(1, channel[idx]));
-              this.buffer.push(sample < 0 ? sample * 0x8000 : sample * 0x7fff);
+      if (!this._workletLoaded) {
+        const workletCode = `
+          class Pcm16kProcessor extends AudioWorkletProcessor {
+            constructor() {
+              super();
+              this.buffer = [];
+              this.inputSampleRate = sampleRate;
+              this.targetSampleRate = 16000;
             }
-            if (this.buffer.length >= 1600) {
-              const chunk = new Int16Array(this.buffer.splice(0, 1600));
-              this.port.postMessage(chunk.buffer, [chunk.buffer]);
+            process(inputs) {
+              const input = inputs[0];
+              if (!input || !input[0]) return true;
+              const channel = input[0];
+              const ratio = this.inputSampleRate / this.targetSampleRate;
+              for (let i = 0; i < channel.length; i += ratio) {
+                const idx = Math.floor(i);
+                const sample = Math.max(-1, Math.min(1, channel[idx]));
+                this.buffer.push(sample < 0 ? sample * 0x8000 : sample * 0x7fff);
+              }
+              if (this.buffer.length >= 1600) {
+                const chunk = new Int16Array(this.buffer.splice(0, 1600));
+                this.port.postMessage(chunk.buffer, [chunk.buffer]);
+              }
+              return true;
             }
-            return true;
           }
-        }
-        registerProcessor('pcm16k-processor', Pcm16kProcessor);
-      `;
+          registerProcessor('pcm16k-processor', Pcm16kProcessor);
+        `;
 
-      const blob = new Blob([workletCode], { type: 'application/javascript' });
-      const url = URL.createObjectURL(blob);
-      try {
-        await ctx.audioWorklet.addModule(url);
-        const workletNode = new AudioWorkletNode(ctx, 'pcm16k-processor');
-        workletNode.port.onmessage = (ev) => {
-          if (this.micMuted || !this.micActive) return;
-          const b64 = arrayBufferToBase64(ev.data);
-          this.onMicChunk(b64);
-        };
-        this.micSource.connect(workletNode);
-        const silentGain = ctx.createGain();
-        silentGain.gain.value = 0;
-        workletNode.connect(silentGain);
-        silentGain.connect(ctx.destination);
-        this.micProcessor = workletNode;
-      } finally {
-        URL.revokeObjectURL(url);
+        const blob = new Blob([workletCode], { type: 'application/javascript' });
+        const url = URL.createObjectURL(blob);
+        try {
+          await ctx.audioWorklet.addModule(url);
+          this._workletLoaded = true;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
       }
+
+      const workletNode = new AudioWorkletNode(ctx, 'pcm16k-processor');
+      workletNode.port.onmessage = (ev) => {
+        if (this.micMuted || !this.micActive) return;
+        const b64 = arrayBufferToBase64(ev.data);
+        this.onMicChunk(b64);
+      };
+      this.micSource.connect(workletNode);
+      const silentGain = ctx.createGain();
+      silentGain.gain.value = 0;
+      workletNode.connect(silentGain);
+      silentGain.connect(ctx.destination);
+      this.micProcessor = workletNode;
+      this.micSilentGain = silentGain;
 
       this.micActive = true;
       return true;
@@ -281,11 +288,20 @@ export class AudioEngine {
     this.micActive = false;
     if (this.micProcessor) {
       try {
+        this.micProcessor.port.onmessage = null;
         this.micProcessor.disconnect();
       } catch {
         // Ignore
       }
       this.micProcessor = null;
+    }
+    if (this.micSilentGain) {
+      try {
+        this.micSilentGain.disconnect();
+      } catch {
+        // Ignore
+      }
+      this.micSilentGain = null;
     }
     if (this.micSource) {
       try {

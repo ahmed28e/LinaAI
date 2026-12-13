@@ -871,10 +871,14 @@ class GeminiLiveBridge extends EventEmitter {
     }
 
     if (this.connected && this.session) {
+      const safeResponse =
+        resultPayload && typeof resultPayload === 'object' && !Array.isArray(resultPayload)
+          ? resultPayload
+          : { result: resultPayload === undefined ? null : resultPayload };
       const responseItem = {
         id,
         name,
-        response: resultPayload,
+        response: safeResponse,
       };
       // Per Gemini 4 Live spec: scheduling is ONLY valid in fast default ('minimal') mode,
       // NOT in background reasoning ('low'/'medium'/'high') mode!

@@ -76,6 +76,7 @@ const ui = {
 let faceScene = null;
 let audioEngine = null;
 let liveConnected = false;
+let voiceActivating = false;
 let hasValidKey = false;
 let micMuted = false;
 let isSleeping = false;
@@ -251,14 +252,15 @@ async function activateVoiceSession() {
     showOnboardingGate(true);
     return;
   }
-  if (!currentSettings) return;
+  if (!currentSettings || voiceActivating) return;
+  voiceActivating = true;
   try {
     setHudState('connecting');
     await audioEngine.ensureContext();
     await window.linaAPI.connectLive();
     const micOk = await audioEngine.startMic();
     if (!micOk) {
-      pushTelemetryChip('[MIC] Microphone permission unavailable');
+      pushTelemetryChip('[MIC] Microphone unavailable — text chat remains ready');
     } else {
       micMuted = false;
       audioEngine.setMicMuted(false);
@@ -267,7 +269,16 @@ async function activateVoiceSession() {
     updateVoiceOrbUI();
   } catch (err) {
     setHudState('idle');
-    ui.arabicSubtitle.textContent = `تعذر الاتصال الصوتي: ${err.message}`;
+    const msg = String((err && err.message) || err || '');
+    if (/429|quota|RESOURCE_EXHAUSTED/i.test(msg)) {
+      ui.arabicSubtitle.textContent = 'تم استهلاك حصة مفتاح API مؤقتاً (Quota 429) — جرّب بعد قليل أو حدّث المفتاح من الإعدادات ⚙.';
+    } else if (/API_KEY_INVALID|invalid|UNAUTHENTICATED|403/i.test(msg)) {
+      ui.arabicSubtitle.textContent = 'مفتاح Google Gemini API غير صالح — برجاء تحديثه من الإعدادات ⚙.';
+    } else {
+      ui.arabicSubtitle.textContent = `تعذر الاتصال الصوتي: ${msg}`;
+    }
+  } finally {
+    voiceActivating = false;
   }
 }
 
@@ -554,13 +565,24 @@ function bindUiInteractions() {
     });
   }
 
-  ui.btnSleep.addEventListener('click', () => window.linaAPI.minimizeToBackground());
+  ui.btnSleep.addEventListener('click', () => {
+    if (!hasValidKey) {
+      setOnboardingFeedback('أدخل مفتاح Google Gemini API أولاً لتفعيل وضع الخلفية والاستيقاظ الصوتي.', 'info');
+      return;
+    }
+    window.linaAPI.minimizeToBackground();
+  });
   ui.btnMin.addEventListener('click', () => window.linaAPI.minimizeWindow());
   ui.btnMax.addEventListener('click', () => window.linaAPI.toggleMaximize());
   ui.btnClose.addEventListener('click', () => window.linaAPI.closeWindow());
 
   // Settings Modal
   ui.btnSettings.addEventListener('click', async () => {
+    if (!hasValidKey) {
+      showOnboardingGate(true);
+      setOnboardingFeedback('أكمل إدخال مفتاح Google Gemini API هنا أولاً، وبعدها ستفتح لك كافة الإعدادات.', 'info');
+      return;
+    }
     const { settings, keyInfo } = await window.linaAPI.getSettings();
     currentSettings = settings;
     ui.setBackgroundMode.checked = Boolean(settings.backgroundMode);

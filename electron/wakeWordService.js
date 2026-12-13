@@ -221,7 +221,7 @@ $engine.Dispose()
             this.emit('wake', { phrase: this.phrases[0] || text, confidence: conf });
           }
         } else if (line.startsWith('WAKE_ERR:')) {
-          if (line.includes('NO_RECOGNIZER')) {
+          if (line.includes('NO_RECOGNIZER') || line.includes('AUDIO_DEVICE')) {
             this._fatalRecognizerMissing = true;
           }
           this.emit('error', new Error(line));

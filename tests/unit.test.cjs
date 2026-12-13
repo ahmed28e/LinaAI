@@ -207,6 +207,30 @@ test('GeminiAgentEngine executes BYOK multi-step tool loop and guards workspace 
     assert.equal(calledTools.length, 1);
     assert.equal(calledTools[0].name, 'launch_app');
     assert.equal(calledTools[0].args.target, 'excel');
+
+    // Verify automatic 429 quota fallback from gemini-4-neon -> gemini-4-hydrogen & string tool result wrapping
+    const seenModels = [];
+    const fallbackAgent = new GeminiAgentEngine({
+      getApiKey: () => 'AQ.Ab8MockValidGoogleApiKey123456789012345',
+      desktopBridge: { callTool: async () => ({ ok: true, result: 'raw plain string result', hasImage: false }) },
+      settings: { workingDirectory: tmpDir, agentModel: 'gemini-4-neon' },
+      clientFactory: () => ({
+        models: {
+          generateContent: async ({ model }) => {
+            seenModels.push(model);
+            if (model === 'gemini-4-neon') {
+              const e = new Error('RESOURCE_EXHAUSTED: quota exceeded');
+              e.status = 429;
+              throw e;
+            }
+            return { text: 'Fallback succeeded, Sir.', candidates: [{ content: { role: 'model', parts: [{ text: 'Fallback succeeded, Sir.' }] } }], functionCalls: [] };
+          },
+        },
+      }),
+    });
+    const fbOut = await fallbackAgent.runTask('test fallback', tmpDir);
+    assert.equal(fbOut.ok, true);
+    assert.deepEqual(seenModels, ['gemini-4-neon', 'gemini-4-hydrogen']);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

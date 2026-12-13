@@ -178,6 +178,13 @@ function resolveSafeWorkspacePath(baseDir, relPath = '') {
   return target;
 }
 
+function ensurePlainObjectResponse(val) {
+  if (val && typeof val === 'object' && !Array.isArray(val)) {
+    return val;
+  }
+  return { result: val === undefined ? null : val };
+}
+
 /**
  * 100% BYOK (Bring Your Own Key) Autonomous Gemini Agent Engine.
  * Runs exclusively on the user's own Google Gemini API key (zero Antigravity tokens used),
@@ -336,20 +343,48 @@ class GeminiAgentEngine extends EventEmitter {
 
     try {
       let finalReply = '';
+      let activeModel = model;
 
       for (let step = 0; step < maxSteps; step++) {
         if (this._cancelled) {
           throw new Error('Task cancelled by user.');
         }
 
-        const resp = await ai.models.generateContent({
-          model,
-          contents,
-          config: {
-            systemInstruction,
-            tools: buildAgentToolDeclarations(),
-          },
-        });
+        let resp;
+        try {
+          resp = await ai.models.generateContent({
+            model: activeModel,
+            contents,
+            config: {
+              systemInstruction,
+              tools: buildAgentToolDeclarations(),
+            },
+          });
+        } catch (genErr) {
+          const msg = String((genErr && genErr.message) || genErr || '');
+          const status = Number((genErr && (genErr.status || genErr.code)) || 0);
+          if (
+            activeModel !== 'gemini-4-hydrogen' &&
+            (status === 429 || status === 404 || /quota|RESOURCE_EXHAUSTED|not found/i.test(msg))
+          ) {
+            activeModel = 'gemini-4-hydrogen';
+            this.emit('telemetry', {
+              source: 'gemini-agent',
+              phase: 'fallback',
+              message: 'Switched to gemini-4-hydrogen (quota/availability)',
+            });
+            resp = await ai.models.generateContent({
+              model: activeModel,
+              contents,
+              config: {
+                systemInstruction,
+                tools: buildAgentToolDeclarations(),
+              },
+            });
+          } else {
+            throw genErr;
+          }
+        }
 
         const candidateContent =
           resp && resp.candidates && resp.candidates[0] && resp.candidates[0].content
@@ -387,7 +422,7 @@ class GeminiAgentEngine extends EventEmitter {
           responseParts.push({
             functionResponse: {
               name: call.name,
-              response: execResult.payload,
+              response: ensurePlainObjectResponse(execResult.payload),
             },
           });
           if (execResult.imageBase64) {

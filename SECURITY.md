@@ -10,7 +10,7 @@
 ## Security Architecture & Built-In Safeguards
 
 1. **Zero-Shared-Quota BYOK (Bring Your Own Key) & Windows DPAPI Encryption (`electron/envConfig.js` & `electron/main.js`)**
-   - **No bundled developer keys:** Release binaries (`Setup.exe` & `Portable.zip`) ship with **zero** embedded API keys, tokens, or credentials.
+   - **No bundled developer keys:** Release binaries (`Setup.exe` & `Portable.exe`) ship with **zero** embedded API keys, tokens, or credentials.
    - **Mandatory First-Run API Key Gate:** Every user must enter their own personal Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). LINA validates the key live before saving and blocks all AI voice/chat/agent requests when no key is configured.
    - **OS-Level Encryption:** User API keys are encrypted locally using Electron `safeStorage` (**Windows DPAPI**, bound to the local Windows user account) inside Electron `userData/gemini-key.enc`.
    - **Strict Renderer Isolation:** Chromium runs with `contextIsolation: true`, `nodeIntegration: false`, and a strict `Content-Security-Policy` in `renderer/index.html`. Raw API keys never cross IPC to the renderer DOM (only a masked preview and boolean status are returned).

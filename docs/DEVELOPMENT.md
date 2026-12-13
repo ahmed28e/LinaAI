@@ -60,7 +60,7 @@ npx electron . --smoke-out=docs/assets/lina-hud-preview.png
 1. `npx electron-builder --win dir -c.win.signAndEditExecutable=false`
 2. Applies `build/icon.ico` and PE version metadata (`v2.0.0`) via `editWindowsResources` with retry backoff (`15` attempts).
 3. Packages `dist/win-unpacked` into the NSIS Windows Setup installer (`dist/LINA-AI-Setup-2.0.0.exe` + `.blockmap`) using `build/installer.nsh`.
-4. Packages `dist/win-unpacked` into the Zero-Install Portable Edition (`dist/LINA-AI-Portable-2.0.0-win-x64.zip`).
+4. Packages `dist/win-unpacked` into the Zero-Install Standalone Portable Edition (`dist/LINA-AI-Portable-2.0.0.exe`).
 5. Computes cryptographic SHA-256 verification hashes into `dist/SHA256SUMS.txt`.
 
 ```powershell

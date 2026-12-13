@@ -53,25 +53,11 @@ async function applyResourcesWithRetry(pkg, attempts = 15) {
   }
 }
 
-function buildPortableZip(pkg) {
-  const zipName = `LINA-AI-Portable-${pkg.version}-win-x64.zip`;
-  const zipPath = path.join(DIST_DIR, zipName);
-  if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
-
-  console.log(`4/5 Packaging Portable ZIP (${zipName})...`);
-  const psCmd = `Compress-Archive -Path '${UNPACKED_DIR.replace(/'/g, "''")}\\*' -DestinationPath '${zipPath.replace(/'/g, "''")}' -CompressionLevel Optimal -Force`;
-  execSync(`powershell -NoProfile -NonInteractive -Command "${psCmd}"`, {
-    cwd: ROOT,
-    stdio: 'inherit',
-  });
-  return zipPath;
-}
-
 function writeChecksums(pkg) {
   console.log('5/5 Generating cryptographic SHA256SUMS.txt...');
   const candidates = [
     `LINA-AI-Setup-${pkg.version}.exe`,
-    `LINA-AI-Portable-${pkg.version}-win-x64.zip`,
+    `LINA-AI-Portable-${pkg.version}.exe`,
   ];
   const lines = [];
   for (const name of candidates) {
@@ -112,7 +98,13 @@ async function main() {
     env,
   });
 
-  buildPortableZip(pkg);
+  console.log('4/5 Building Zero-Install Standalone Portable .exe (LZMA)...');
+  execSync('npx electron-builder --prepackaged dist/win-unpacked --win portable', {
+    cwd: ROOT,
+    stdio: 'inherit',
+    env,
+  });
+
   writeChecksums(pkg);
   console.log(`\nRelease build complete for LINA AI v${pkg.version}! Artifacts ready in dist/`);
 }

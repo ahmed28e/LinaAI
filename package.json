@@ -91,6 +91,9 @@
       "shortcutName": "LINA AI",
       "perMachine": false,
       "include": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "LINA-AI-Portable-${version}.${ext}"
     }
   }
 }

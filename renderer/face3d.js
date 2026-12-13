@@ -163,9 +163,9 @@ function createParameterRingTexture(seedOffset = 0, accentHex = '#00f2ff') {
   const tokens = [
     'LINA::NEURAL_CORE_360',
     'SYNAPSE_FLUX::ACTIVE',
-    'ANTIGRAVITY::ACP_V1',
-    'MYAGENTAI::WIN_LINK',
-    'GEMINI_3.8::THINKING',
+    'GEMINI_4::LIVE_CORE',
+    'BYOK_VAULT::DPAPI',
+    'DESKTOP_ENGINE::20',
     'TENSOR[4096x4096]',
     '0xFA82::CORTEX_SYNC',
     'WORKSTATION::ONLINE',

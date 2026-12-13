@@ -13,8 +13,8 @@ All notable changes to **LINA AI** are documented in this file.
   - Native multi-step function-calling engine powered exclusively by the user's own Google Gemini API key (`gemini-4-hydrogen` / `gemini-4-neon`), supporting 13 desktop & safe workspace tools plus multimodal desktop screenshot vision — completely eliminating any dependency on Antigravity CLI or shared developer tokens.
 - **Zero-Dependency Built-In Native Windows Desktop Engine (`electron/nativeWindowsEngine.js`):**
   - Full 20-tool Windows automation fallback (Arabic/English app & web aliases, window & media controls, DPI-aware screen inspection & screenshots, Unicode-safe clipboard typing, guarded PowerShell, blocked dangerous hotkeys, JSONL audit trail) so downloaded GitHub Release binaries work 100% out-of-the-box without requiring Python installation.
-- **Portable ZIP & SHA256 Checksums Packaging (`scripts/build-installer.cjs` & `.github/workflows/release.yml`):**
-  - Release builds now produce `LINA-AI-Setup-2.0.0.exe`, `LINA-AI-Portable-2.0.0-win-x64.zip`, and `SHA256SUMS.txt`.
+- **Standalone Portable `.exe` & SHA256 Checksums Packaging (`scripts/build-installer.cjs` & `.github/workflows/release.yml`):**
+  - Release builds now produce `LINA-AI-Setup-2.0.0.exe`, `LINA-AI-Portable-2.0.0.exe`, and `SHA256SUMS.txt`.
 
 ### Changed
 - **Upgraded Live Voice Core to `gemini-4-live` (`electron/geminiLiveBridge.js`):**

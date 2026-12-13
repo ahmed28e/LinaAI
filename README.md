@@ -57,7 +57,7 @@ Go to the **[Releases Page](https://github.com/ahmed28e/LinaAI/releases/latest)*
 | Release Artifact | Best For | Requirements |
 | :--- | :--- | :--- |
 | **`LINA-AI-Setup-2.0.0.exe`** | Standard Windows Installer (Desktop shortcut, Start Menu, clean Uninstaller) | Windows 10 / 11 (x64) |
-| **`LINA-AI-Portable-2.0.0-win-x64.zip`** | Zero-install Portable Edition — extract anywhere and double-click `LINA AI.exe` | Windows 10 / 11 (x64) |
+| **`LINA-AI-Portable-2.0.0.exe`** | Zero-install Standalone Portable Edition — double-click and run directly, no installation | Windows 10 / 11 (x64) |
 | **`SHA256SUMS.txt`** | Cryptographic SHA-256 verification hashes for both downloads | Optional integrity check |
 
 ### 3-Step First-Run Setup
@@ -152,7 +152,7 @@ npm run lint:syntax   # JS/CJS syntax verification across all modules
 npm test              # Offline deterministic unit test suite (9 suites)
 npm run test:py       # Optional: MyAgentAI Python MCP unit tests (9 tests)
 
-# 5. Build official Windows Release artifacts (Setup.exe + Portable.zip + SHA256SUMS.txt)
+# 5. Build official Windows Release artifacts (Setup.exe + Portable.exe + SHA256SUMS.txt)
 npm run dist
 ```
 
@@ -190,7 +190,7 @@ python -m venv .venv
 ### ⬇️ خطوات التنزيل والتشغيل في دقيقة واحدة
 1. ادخل إلى صفحة **[الإصدارات (Releases)](https://github.com/ahmed28e/LinaAI/releases/latest)** وحمّل:
    - **`LINA-AI-Setup-2.0.0.exe`** (ملف التثبيت الرسمي الكامل للويندوز) **أو**
-   - **`LINA-AI-Portable-2.0.0-win-x64.zip`** (النسخة المحمولة بدون تثبيت — فك الضغط وشغّل فوراً).
+   - **`LINA-AI-Portable-2.0.0.exe`** (النسخة المحمولة بملف واحد بدون تثبيت — اضغط وشغّل فوراً).
 2. شغّل **LINA AI** — ستظهر لك شاشة التفعيل لأول مرة.
 3. اضغط زر **فتح Google AI Studio** لإنشاء مفتاح API مجاني خاص بك، ألصقه في الخانة واضغط **تحقق من المفتاح وشغّل LINA AI** — وستبدأ لينا بالعمل فوراً!
 

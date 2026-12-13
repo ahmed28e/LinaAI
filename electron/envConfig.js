@@ -116,8 +116,8 @@ function precheckApiKeyFormat(rawKey) {
       return {
         valid: false,
         code: 'PLACEHOLDER_OR_WRONG_PROVIDER',
-        messageAr: 'هذا ليس مفتاح Google Gemini صالحاً. احصل على مفتاح يبدأ بـ AIza من Google AI Studio.',
-        messageEn: 'This does not look like a Google Gemini API key. Get a personal key (AIza...) from Google AI Studio.',
+        messageAr: 'هذا ليس مفتاح Google Gemini صالحاً. احصل على مفتاح شخصي (AIza... أو AQ....) من Google AI Studio.',
+        messageEn: 'This does not look like a Google Gemini API key. Get a personal key (AIza... or AQ....) from Google AI Studio.',
       };
     }
   }
@@ -125,8 +125,8 @@ function precheckApiKeyFormat(rawKey) {
     return {
       valid: false,
       code: 'TOO_SHORT',
-      messageAr: 'المفتاح قصير جداً وغير صالح. مفاتيح Google Gemini API تبدأ عادةً بـ AIza وتكون أطول من 30 حرفاً.',
-      messageEn: 'API key appears too short. Google Gemini API keys typically start with "AIza" (39 characters).',
+      messageAr: 'المفتاح قصير جداً وغير صالح. تأكد من نسخ مفتاح Google Gemini API بالكامل من Google AI Studio.',
+      messageEn: 'API key appears too short. Please copy your complete Google Gemini API key from Google AI Studio.',
     };
   }
   return { valid: true, cleaned };
