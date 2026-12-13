@@ -1,0 +1,96 @@
+{
+  "name": "lina-ai-desktop",
+  "version": "2.0.0",
+  "description": "LINA AI — 360° 3D Holographic Cyber Desktop Assistant powered by Gemini 4 Live (BYOK Personal API Key) & Zero-Dependency Windows Automation",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/unit.test.cjs",
+    "test:integration": "node --test tests/test_bridges.cjs",
+    "test:py": "python -m unittest discover -s myagentai/tests -v",
+    "lint:syntax": "node scripts/check-syntax.cjs",
+    "pack": "electron-builder --dir",
+    "dist": "node scripts/build-installer.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmed28e/LinaAI.git"
+  },
+  "homepage": "https://github.com/ahmed28e/LinaAI#readme",
+  "bugs": {
+    "url": "https://github.com/ahmed28e/LinaAI/issues"
+  },
+  "keywords": [
+    "ai",
+    "voice-assistant",
+    "antigravity",
+    "gemini-live",
+    "mcp",
+    "threejs",
+    "electron",
+    "desktop-automation"
+  ],
+  "author": "Ahmed Abdel Fattah (AHMIX) <ahmedabdlfattah.ai@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "^16.4.7",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.ahmix.lina.ai",
+    "productName": "LINA AI",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "build/**/*",
+      "node_modules/**/*",
+      "package.json",
+      "!scripts/**/*"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.js"
+    },
+    "extraResources": [
+      {
+        "from": "myagentai",
+        "to": "myagentai",
+        "filter": [
+          "server.py",
+          "requirements.txt",
+          "README.md"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "LINA-AI-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "LINA AI",
+      "perMachine": false,
+      "include": "build/installer.nsh"
+    }
+  }
+}

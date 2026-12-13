@@ -1,0 +1,34 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+*.exe
+*.blockmap
+*.zip
+*.msi
+*.appx
+SHA256SUMS.txt
+*.log
+npm-debug.log*
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Python / MyAgentAI runtime artifacts
+myagentai/.venv/
+myagentai/__pycache__/
+myagentai/logs/
+myagentai/screenshots/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+tmp/
+*.tmp

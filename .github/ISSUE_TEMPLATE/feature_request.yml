@@ -1,0 +1,24 @@
+name: Feature Request
+description: Suggest an enhancement, new automation capability, or HUD improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: What capability or improvement would you like to add to LINA AI?
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Use Case / Motivation
+      description: Describe the workflow or problem this solves.
+    validations:
+      required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Proposed Implementation (optional)
+      description: Any relevant Electron IPC, MCP tool, or Three.js shader notes.

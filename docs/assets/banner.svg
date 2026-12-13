@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="LINA AI v2.0.0 — 360° Holographic Neural Workstation Banner">
+  <defs>
+    <linearGradient id="linaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020612"/>
+      <stop offset="45%" stop-color="#071632"/>
+      <stop offset="80%" stop-color="#14134a"/>
+      <stop offset="100%" stop-color="#041c2c"/>
+    </linearGradient>
+
+    <radialGradient id="coreGlow" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#020612" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="neonBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#00e5ff" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#4f7cff" stop-opacity="1"/>
+      <stop offset="82%" stop-color="#9d4edd" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#9d4edd" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0faff"/>
+      <stop offset="45%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+
+    <pattern id="neuralGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#00e5ff" fill-opacity="0.13"/>
+    </pattern>
+
+    <clipPath id="clipCard">
+      <rect x="0" y="0" width="1200" height="260" rx="18" ry="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clipCard)">
+    <rect width="1200" height="260" fill="url(#linaBg)"/>
+    <rect width="1200" height="260" fill="url(#neuralGrid)"/>
+    <rect width="1200" height="260" fill="url(#coreGlow)"/>
+
+    <!-- Left PCB Circuit Traces -->
+    <g stroke="#00e5ff" stroke-opacity="0.24" stroke-width="1.4" fill="none">
+      <path d="M0,70 L110,70 L145,105 L235,105"/>
+      <path d="M0,128 L88,128 L120,160 L205,160"/>
+      <path d="M0,192 L135,192 L162,165 L240,165"/>
+    </g>
+    <circle cx="235" cy="105" r="3.5" fill="#00e5ff"/>
+    <circle cx="205" cy="160" r="3" fill="#00ffa3"/>
+    <circle cx="240" cy="165" r="3" fill="#9d4edd"/>
+
+    <!-- Right PCB Circuit Traces -->
+    <g stroke="#00e5ff" stroke-opacity="0.24" stroke-width="1.4" fill="none">
+      <path d="M1200,72 L1090,72 L1055,107 L965,107"/>
+      <path d="M1200,130 L1112,130 L1080,162 L995,162"/>
+      <path d="M1200,192 L1065,192 L1038,165 L960,165"/>
+    </g>
+    <circle cx="965" cy="107" r="3.5" fill="#00e5ff"/>
+    <circle cx="995" cy="162" r="3" fill="#00ffa3"/>
+    <circle cx="960" cy="165" r="3" fill="#9d4edd"/>
+
+    <!-- Orbital Gyro Rings -->
+    <ellipse cx="600" cy="130" rx="370" ry="96" fill="none" stroke="#00e5ff" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="10 8"/>
+    <ellipse cx="600" cy="130" rx="430" ry="118" fill="none" stroke="#9d4edd" stroke-opacity="0.14" stroke-width="1"/>
+
+    <!-- Top Status Pill -->
+    <rect x="380" y="24" width="440" height="30" rx="15" fill="#03091a" fill-opacity="0.72" stroke="#00e5ff" stroke-opacity="0.5" stroke-width="1.2"/>
+    <circle cx="402" cy="39" r="4" fill="#00ffa3"/>
+    <text x="608" y="43.5" text-anchor="middle" fill="#cffafe" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">v2.0.0  ·  GEMINI 4 LIVE  ·  100% BYOK PERSONAL API KEY</text>
+
+    <!-- Main Brand Title -->
+    <text x="600" y="122" text-anchor="middle" fill="url(#titleGrad)" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="58" font-weight="900" letter-spacing="8">LINA AI</text>
+
+    <!-- Neon Divider -->
+    <rect x="310" y="140" width="580" height="3" rx="1.5" fill="url(#neonBar)"/>
+
+    <!-- Subtitle -->
+    <text x="600" y="176" text-anchor="middle" fill="#e2f5ff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0.5">360° Holographic 3D Neural Workstation &amp; Autonomous Windows Desktop Assistant</text>
+
+    <!-- Feature Chips Strip -->
+    <text x="600" y="218" text-anchor="middle" fill="#93c5fd" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="13" font-weight="600" letter-spacing="1">3D THREE.JS BRAIN  •  VOICE + EGYPTIAN ARABIC HUD  •  ZERO-PYTHON WINDOWS ENGINE  •  DPAPI ENCRYPTED KEY</text>
+
+    <!-- Border -->
+    <rect x="1" y="1" width="1198" height="258" rx="17" ry="17" fill="none" stroke="#00e5ff" stroke-opacity="0.22" stroke-width="1.5"/>
+  </g>
+</svg>

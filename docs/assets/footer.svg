@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 88" width="1200" height="88" role="img" aria-label="LINA AI Footer Banner">
+  <defs>
+    <linearGradient id="fBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#020612"/>
+      <stop offset="40%" stop-color="#071632"/>
+      <stop offset="75%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#042434"/>
+    </linearGradient>
+    <linearGradient id="fLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#00e5ff" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#9d4edd" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#9d4edd" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="fClip">
+      <rect x="0" y="0" width="1200" height="88" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fClip)">
+    <rect width="1200" height="88" fill="url(#fBg)"/>
+    <rect x="240" y="0" width="720" height="2.5" fill="url(#fLine)"/>
+    <text x="600" y="51" text-anchor="middle" fill="#e0f2fe" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="2">LINA AI v2.0.0  •  BUILT BY AHMED ABDEL FATTAH (AHMIX)  •  OPEN SOURCE MIT</text>
+    <rect x="1" y="1" width="1198" height="86" rx="13" ry="13" fill="none" stroke="#00e5ff" stroke-opacity="0.2" stroke-width="1.2"/>
+  </g>
+</svg>

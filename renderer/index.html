@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:;" />
+  <title>LINA AI — 3D Holographic Cyber Assistant</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Custom Frameless Cyber Titlebar -->
+    <header class="titlebar">
+      <div class="brand-cluster">
+        <div class="brand-dot"></div>
+        <span class="brand-title">LINA // NEURAL WORKSTATION</span>
+        <span class="brand-tag" id="app-version-tag">v2.0.0</span>
+      </div>
+
+      <div class="link-pills">
+        <span class="status-pill" id="pill-live" title="Gemini 4 Live Voice Streaming">
+          <i class="dot"></i> GEMINI 4 LIVE
+        </span>
+        <span class="status-pill" id="pill-agent" title="Personal BYOK Google Gemini API Agent">
+          <i class="dot"></i> BYOK AGENT
+        </span>
+        <span class="status-pill" id="pill-myagent" title="Windows Desktop Automation Engine">
+          <i class="dot"></i> DESKTOP ENGINE
+        </span>
+        <span class="status-pill" id="pill-wake" title="Background Wake Word">
+          <i class="dot"></i> WAKE READY
+        </span>
+      </div>
+
+      <div class="window-controls">
+        <button class="win-btn" id="btn-pulse-toggle" title="تشغيل / إيقاف صوت النبضات الرقمية">〰</button>
+        <button class="win-btn" id="btn-sleep" title="الوضع الخلفي (تستيقظ بـ Open Computer Lina)">☾</button>
+        <button class="win-btn" id="btn-settings" title="الإعدادات ومفتاح API">⚙</button>
+        <button class="win-btn" id="btn-min" title="تصغير">—</button>
+        <button class="win-btn" id="btn-max" title="تكبير">□</button>
+        <button class="win-btn danger" id="btn-close" title="إغلاق / تصغير للخلفية">✕</button>
+      </div>
+    </header>
+
+    <!-- Main Content Stage -->
+    <main class="stage">
+      <!-- 3D Holographic Cyber Face Viewport -->
+      <section class="viewport-wrap">
+        <div id="face-canvas-host" class="face-canvas-host"></div>
+
+        <!-- Holographic HUD Overlays -->
+        <div class="hud-corner top-left">
+          <div class="hud-label">SYSTEM STATE</div>
+          <div class="hud-state-badge" id="hud-state-badge">STANDBY</div>
+        </div>
+
+        <div class="hud-corner top-right">
+          <div class="hud-label">WAKE PHRASE</div>
+          <div class="hud-mono" id="hud-wake-phrase">"Open Computer Lina"</div>
+          <div class="hud-sub-mono" id="hud-telemetry-line">GEMINI 4 LIVE // BYOK READY</div>
+        </div>
+
+        <!-- Audio Spectrum Visualizer -->
+        <div class="spectrum-wrap" id="spectrum-wrap">
+          <canvas id="spectrum-canvas" width="420" height="44"></canvas>
+        </div>
+
+        <!-- Live Arabic Subtitle & User Transcript -->
+        <div class="subtitle-panel" id="subtitle-panel">
+          <div class="user-heard-line" id="user-heard-line"></div>
+          <div class="arabic-subtitle" id="arabic-subtitle" dir="rtl">
+            أهلاً يا فندم، لينا معاك. اضغط على المايك أو قول «Open Computer Lina» من الخلفية.
+          </div>
+          <div class="english-caption" id="english-caption">
+            Gemini 4 Live · Personal BYOK API Key · English Voice · Egyptian Arabic HUD
+          </div>
+        </div>
+
+        <!-- Bottom Action Dock -->
+        <div class="control-dock">
+          <button class="dock-btn" id="btn-toggle-chat" title="فتح / إغلاق الشات">
+            <span class="btn-icon">💬</span>
+            <span>الشات</span>
+          </button>
+
+          <button class="voice-orb" id="btn-voice-orb" title="تشغيل / كتم الصوت">
+            <div class="orb-ring"></div>
+            <div class="orb-core" id="orb-label">CONNECT</div>
+          </button>
+
+          <button class="dock-btn stop-btn" id="btn-emergency-stop" title="إيقاف فوري للـ Agents">
+            <span class="btn-icon">■</span>
+            <span>إيقاف فوري</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Collapsible Arabic / Bilingual Chat Drawer -->
+      <aside class="chat-drawer" id="chat-drawer">
+        <div class="drawer-header">
+          <div class="drawer-title-group">
+            <h3>المحادثة مع لينا</h3>
+            <span class="drawer-sub">ترد صوتياً بالإنجليزية وتُكتب بالعربي · تعمل بمفتاحك الخاص</span>
+          </div>
+          <button class="icon-close-btn" id="btn-close-chat">✕</button>
+        </div>
+
+        <div class="telemetry-feed" id="telemetry-feed" dir="ltr">
+          <span class="tele-chip">[SYS] Neural HUD initialized</span>
+        </div>
+
+        <div class="chat-messages" id="chat-messages" dir="rtl"></div>
+
+        <form class="chat-input-bar" id="chat-form" dir="rtl">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="اكتب أمرك أو رسالتك للينا بالعربي أو الإنجليزي..."
+            autocomplete="off"
+          />
+          <button type="submit" class="send-btn" id="btn-send-chat">إرسال</button>
+        </form>
+      </aside>
+    </main>
+
+    <!-- Mandatory First-Run BYOK Google Gemini API Key Gate -->
+    <div class="modal-backdrop onboarding-backdrop hidden" id="onboarding-modal">
+      <div class="onboarding-card" dir="rtl">
+        <div class="onboarding-header">
+          <div class="onboarding-badge" dir="ltr">🔐 BYOK · PERSONAL GOOGLE GEMINI API KEY REQUIRED</div>
+          <h2>مرحباً بك في <span class="cyber-accent">LINA AI</span></h2>
+          <p class="onboarding-subtitle">
+            لتشغيل الصوت الحي والذكاء الاصطناعي والتحكم الكامل بالويندوز، أدخل مفتاح <b>Google Gemini API</b> الخاص بك.
+          </p>
+        </div>
+
+        <div class="onboarding-steps">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <strong>احصل على مفتاحك الشخصي مجاناً من Google AI Studio</strong>
+              <p>اضغط الزر بالأسفل لفتح صفحة إنشاء المفتاح في متصفحك مباشرة.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <strong>انسخ المفتاح وألصقه بالأسفل</strong>
+              <p>سيقوم البرنامج بالتحقق من صلاحية المفتاح فوراً وتشفيره محلياً عبر <b>Windows DPAPI</b>.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <strong>خصوصية كاملة وحصة مستقلة 100%</strong>
+              <p>مفتاحك لا يُغادر جهازك أبداً إلا لخوادم Google Gemini الرسمية — ولا يستهلك أي توكنز من أي حساب آخر.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboarding-cta-row">
+          <button type="button" class="studio-btn" id="btn-open-aistudio">
+            🌐 فتح Google AI Studio للحصول على مفتاح API
+          </button>
+        </div>
+
+        <form class="onboarding-form" id="onboarding-form">
+          <label for="onboarding-api-key">مفتاح Google Gemini API الخاص بك:</label>
+          <div class="key-input-wrap" dir="ltr">
+            <input
+              type="password"
+              id="onboarding-api-key"
+              placeholder="AIzaSy..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" class="eye-btn" id="btn-toggle-onboarding-eye" title="إظهار / إخفاء المفتاح">👁</button>
+          </div>
+          <div class="onboarding-feedback hidden" id="onboarding-feedback"></div>
+          <button type="submit" class="primary-btn onboarding-submit" id="btn-verify-start">
+            ✓ تحقق من المفتاح وشغّل LINA AI
+          </button>
+        </form>
+
+        <div class="onboarding-footer-note" dir="ltr">
+          Encrypted locally via Electron safeStorage (Windows DPAPI) · Zero telemetry · Open-Source MIT
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop hidden" id="settings-modal">
+      <div class="modal-card" dir="rtl">
+        <div class="modal-head">
+          <h2>إعدادات لينا (LINA Settings)</h2>
+          <button class="icon-close-btn" id="btn-close-settings">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="setting-section-box">
+            <div class="setting-group">
+              <label>🔑 مفتاح Google Gemini API الخاص بك (مشفّر محلياً عبر Windows DPAPI)</label>
+              <small id="api-key-status" class="hint-text"></small>
+              <div class="inline-row">
+                <input type="password" id="set-api-key" dir="ltr" placeholder="ألصق مفتاح AIza... جديد لتحديثه" autocomplete="off" />
+                <button type="button" class="secondary-btn" id="btn-save-key">تحقق وحفظ</button>
+              </div>
+              <div class="diag-actions">
+                <button type="button" class="secondary-btn" id="btn-settings-aistudio">🌐 الحصول على مفتاح من AI Studio</button>
+                <button type="button" class="secondary-btn danger-outline" id="btn-clear-key">🗑 حذف المفتاح / تسجيل الخروج</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <label>تشغيل في الخلفية (System Tray + Wake Word)</label>
+            <input type="checkbox" id="set-background-mode" />
+          </div>
+
+          <div class="setting-row">
+            <label>تشغيل تلقائي مع بدء الويندوز</label>
+            <input type="checkbox" id="set-startup" />
+          </div>
+
+          <div class="setting-row">
+            <label>تأكيد قبل الإجراءات الحساسة</label>
+            <input type="checkbox" id="set-confirm-sensitive" />
+          </div>
+
+          <div class="setting-row">
+            <label>إخفاء النافذة لحظياً وقت التقاط الشاشة</label>
+            <input type="checkbox" id="set-autohide" />
+          </div>
+
+          <div class="setting-group">
+            <label>عبارة النداء لفتح الواجهة (Wake Phrase)</label>
+            <input type="text" id="set-wake-phrase" dir="ltr" placeholder="Open Computer Lina" />
+          </div>
+
+          <div class="setting-grid">
+            <div class="setting-group">
+              <label>صوت لينا الإنجليزي</label>
+              <select id="set-voice" dir="ltr">
+                <option value="Aoede">Aoede (Warm Natural Female)</option>
+                <option value="Leda">Leda (Crisp Neural Female)</option>
+                <option value="Kore">Kore (Clear Assistant Female)</option>
+                <option value="Zephyr">Zephyr (Bright AI Voice)</option>
+                <option value="Puck">Puck (Expressive Neutral)</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label>كثافة الجسيمات والمشهد 3D</label>
+              <select id="set-density" dir="ltr">
+                <option value="medium">Medium (65K Neural Nodes)</option>
+                <option value="high">High (120K Neural Nodes)</option>
+                <option value="ultra">Ultra (210K Neural Nodes)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-grid">
+            <div class="setting-group">
+              <label>وضع التفكير (Gemini 4 Live)</label>
+              <select id="set-thinking" dir="rtl">
+                <option value="minimal">فائق السرعة — أسرع استجابة (موصى به)</option>
+                <option value="low">تفكير خلفي منخفض — متوازن</option>
+                <option value="medium">تفكير خلفي متوسط — مهام متعددة</option>
+                <option value="high">تفكير خلفي عالي — أقصى دقة</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label>نموذج الـ Agent الذاتي (BYOK)</label>
+              <select id="set-agent-model" dir="ltr">
+                <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Fast &amp; Balanced)</option>
+                <option value="gemini-4-neon">Gemini 4 Neon (Frontier Reasoning)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <label>صوت النبضات الرقمية السينمائية بالخلفية</label>
+            <input type="checkbox" id="set-pulse-enabled" />
+          </div>
+
+          <div class="setting-group">
+            <label>مستوى صوت النبضات الرقمية (أقل دائماً من صوت لينا)</label>
+            <input type="range" id="set-pulse-volume" min="0.05" max="0.50" step="0.05" />
+          </div>
+
+          <div class="setting-group">
+            <label>مجلد العمل الافتراضي لمهام الملفات</label>
+            <input type="text" id="set-workdir" dir="ltr" />
+          </div>
+
+          <div class="setting-row">
+            <label>تفعيل جسر Antigravity CLI المحلي (اختياري للمطورين — معطل افتراضياً)</label>
+            <input type="checkbox" id="set-enable-agy" />
+          </div>
+
+          <div class="diag-actions">
+            <button type="button" class="secondary-btn" id="btn-test-myagent">اختبار محرك التحكم بالويندوز</button>
+            <button type="button" class="secondary-btn" id="btn-reset-agy">تحديث جلسة الـ Agent</button>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="primary-btn" id="btn-save-settings">حفظ الإعدادات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
